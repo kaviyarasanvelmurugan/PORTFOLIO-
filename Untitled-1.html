@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kaviyarasan V | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{overflow:hidden;color:#fff}
+
+/* COMMON */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+.page.active{display:flex}
+
+.card{
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(12px);
+  padding:35px;
+  border-radius:20px;
+  width:90%;
+  max-width:900px;
+  animation:fadeUp 1s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1,h2{margin-bottom:15px}
+p,li{line-height:1.8}
+
+/* NAV ICONS */
+.nav{
+  position:absolute;
+  top:20px;
+  left:20px;
+  display:flex;
+  gap:15px;
+}
+.nav i{
+  font-size:22px;
+  cursor:pointer;
+  padding:10px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.5);
+  transition:.3s;
+}
+.nav i:hover{background:#00ffd5;color:#000}
+
+/* HOME */
+#home{
+  background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  animation:bgMove 8s infinite alternate;
+}
+@keyframes bgMove{
+  from{filter:hue-rotate(0deg)}
+  to{filter:hue-rotate(40deg)}
+}
+#home h1{font-size:3rem}
+#home button{
+  margin-top:25px;
+  padding:15px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#00ffd5;
+  color:#000;
+  transition:.3s;
+}
+#home button:hover{transform:scale(1.1)}
+
+/* OPTIONS */
+#options{
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') center/cover;
+}
+.options-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.option{
+  padding:25px;
+  border-radius:15px;
+  background:rgba(0,0,0,.6);
+  cursor:pointer;
+  transition:.4s;
+}
+.option:hover{transform:translateY(-10px);background:#00ffd5;color:#000}
+
+/* SECTION BACKGROUNDS */
+.education{background:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') center/cover}
+.skills{background:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c') center/cover}
+.extra{background:url('https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d') center/cover}
+.interest{background:url('https://images.unsplash.com/photo-1516116216624-53e697fedbea') center/cover}
+.projects{background:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97') center/cover}
+.certificates{background:url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b') center/cover}
+.contact{background:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') center/cover}
+
+/* ICON LIST */
+.icon-list li{
+  list-style:none;
+  margin:12px 0;
+  font-size:18px;
+}
+.icon-list i{margin-right:10px;color:#00ffd5}
+
+/* CONTACT */
+.contact-icons{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-top:20px;
+}
+.contact-icons a{
+  font-size:30px;
+  color:#00ffd5;
+  transition:.3s;
+}
+.contact-icons a:hover{transform:scale(1.3)}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="card">
+    <h1>Welcome to Kaviyarasan V's Portfolio</h1>
+    <p>Computer Science Engineering Student | Aspiring Developer</p>
+    <button onclick="go('options')">Get In</button>
+  </div>
+</div>
+
+<!-- OPTIONS -->
+<div class="page" id="options">
+  <div class="card">
+    <h2>Explore My Profile</h2>
+    <div class="options-grid">
+      <div class="option" onclick="go('education')">Education</div>
+      <div class="option" onclick="go('skills')">Skills</div>
+      <div class="option" onclick="go('extra')">Extracurricular</div>
+      <div class="option" onclick="go('interest')">Area of Interest</div>
+      <div class="option" onclick="go('projects')">Projects</div>
+      <div class="option" onclick="go('certificates')">Certificates</div>
+      <div class="option" onclick="go('contact')">Contact</div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="page education" id="education">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Educational Qualification</h2>
+    <p><b>B.E CSE</b> – Bannari Amman Institute of Technology (2024–2028) | CGPA: 6.11</p>
+    <p><b>HSC</b> – Devi Matric Hr Sec School, Palani | 73.5%</p>
+    <p><b>SSLC</b> – Devi Matric Hr Sec School, Palani | 76.2%</p>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page skills" id="skills">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Technical Skills</h2>
+    <ul class="icon-list">
+      <li><i class="fas fa-code"></i>Python, Java, C</li>
+      <li><i class="fas fa-database"></i>MySQL</li>
+      <li><i class="fas fa-laptop-code"></i>HTML, CSS</li>
+      <li><i class="fas fa-brain"></i>Machine Learning (Basics)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- EXTRA -->
+<div class="page extra" id="extra">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Extracurricular Activities</h2>
+    <ul class="icon-list">
+      <li><i class="fas fa-camera"></i>Photo Hub Member</li>
+      <li><i class="fas fa-medal"></i>National Level Judo – Tamil Nadu</li>
+      <li><i class="fas fa-basketball"></i>District Basketball Player</li>
+      <li><i class="fas fa-chess"></i>State Level Chess Participant</li>
+    </ul>
+  </div>
+</div>
+
+<!-- INTEREST -->
+<div class="page interest" id="interest">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Area of Interest</h2>
+    <p>Machine Learning • Deep Learning • NLP • Software Development</p>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="page projects" id="projects">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Projects</h2>
+    <p><b>Apple Calculator Replica</b></p>
+    <p>Developed a fully responsive calculator using HTML, CSS, and JavaScript. Ensured pixel-perfect UI, smooth interactions, and responsive behavior using Flexbox & Grid.</p>
+  </div>
+</div>
+
+<!-- CERTIFICATES -->
+<div class="page certificates" id="certificates">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>Certificates</h2>
+    <ul class="icon-list">
+      <li><i class="fas fa-certificate"></i>Infosys – Basics of Python</li>
+      <li><i class="fas fa-certificate"></i>Infosys – Introduction to Python</li>
+      <li><i class="fas fa-certificate"></i>NPTEL – Wildlife & Ecology</li>
+      <li><i class="fas fa-certificate"></i>Oracle – Cloud Infrastructure</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page contact" id="contact">
+  <div class="nav">
+    <i class="fas fa-arrow-left" onclick="go('options')"></i>
+    <i class="fas fa-home" onclick="go('home')"></i>
+  </div>
+  <div class="card">
+    <h2>For More Information</h2>
+    <div class="contact-icons">
+      <a href="https://wa.me/919698848381" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:kaviyarasanv2306@gmail.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/kaviyasan23" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://instagram.com/kaviii_.23" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
